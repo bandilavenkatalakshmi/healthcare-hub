@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HealthCare Hub | Health Information System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= LOGIN SCREEN ================= -->
+    <section id="welcomeScreen" class="welcome-screen">
+
+        <div class="welcome-card">
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h1>HealthCare <span>Hub</span></h1>
+
+            <p class="welcome-subtitle">
+                Your simple digital health information assistant
+            </p>
+
+            <div class="welcome-info">
+                <i class="fa-solid fa-shield-heart"></i>
+                <span>
+                    Learn about diseases, blood donation, hospitals,
+                    emergency contacts and healthy living.
+                </span>
+            </div>
+
+            <label for="username">Enter your name</label>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Example: Rahul"
+                    maxlength="30"
+                    autocomplete="off">
+            </div>
+
+            <button class="primary-btn" onclick="enterWebsite()">
+                Enter HealthCare Hub
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p id="loginError" class="error-message"></p>
+
+            <small>
+                <i class="fa-solid fa-lock"></i>
+                Educational project • No personal medical data is stored
+            </small>
+
+        </div>
+    </section>
+
+
+    <!-- ================= MAIN WEBSITE ================= -->
+    <div id="mainWebsite" class="hidden">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <div class="logo" onclick="showSection('home')">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <strong>HealthCare</strong>
+                    <span>HUB</span>
+                </div>
+            </div>
+
+            <nav>
+                <button onclick="showSection('home')">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </button>
+
+                <button onclick="showSection('diseases')">
+                    <i class="fa-solid fa-virus"></i>
+                    Diseases
+                </button>
+
+                <button onclick="showSection('blood')">
+                    <i class="fa-solid fa-droplet"></i>
+                    Blood Donation
+                </button>
+
+                <button onclick="showSection('hospitals')">
+                    <i class="fa-solid fa-hospital"></i>
+                    Hospitals
+                </button>
+
+                <button onclick="showSection('emergency')">
+                    <i class="fa-solid fa-phone"></i>
+                    Emergency
+                </button>
+            </nav>
+
+            <div class="user-area">
+                <span id="displayUsername">User</span>
+                <button onclick="logout()" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- ================= HOME ================= -->
+        <main>
+
+            <section id="home" class="page-section active-section">
+
+                <div class="hero-section">
+
+                    <div class="hero-content">
+
+                        <p class="eyebrow">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Welcome to your health companion
+                        </p>
+
+                        <h2>
+                            Hello, <span id="heroUsername">Friend</span>!
+                            <br>
+                            <strong>Your health matters.</strong>
+                        </h2>
+
+                        <p>
+                            Explore reliable health information, find blood
+                            donors, learn about hospitals and access important
+                            emergency contacts — all in one place.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <button class="primary-btn"
+                                    onclick="showSection('diseases')">
+                                Explore Diseases
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            <button class="secondary-btn"
+                                    onclick="showSection('blood')">
+                                <i class="fa-solid fa-droplet"></i>
+                                Find Blood Donors
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-illustration">
+
+                        <div class="pulse-circle">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+
+                        <div class="floating-card card-one">
+                            <i class="fa-solid fa-shield-heart"></i>
+                            <span>Stay Healthy</span>
+                        </div>
+
+                        <div class="floating-card card-two">
+                            <i class="fa-solid fa-droplet"></i>
+                            <span>Donate Blood</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE CARDS -->
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">OUR SERVICES</p>
+                        <h2>Everything you need to know</h2>
+                    </div>
+
+                    <p>
+                        Choose a category to explore useful health resources.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <article class="feature-card disease-card"
+                             onclick="showSection('diseases')">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-virus"></i>
+                        </div>
+
+                        <h3>Disease Information</h3>
+
+                        <p>
+                            Learn about common diseases, causes, symptoms,
+                            prevention and basic health precautions.
+                        </p>
+
+                        <span class="card-link">
+                            Explore Diseases
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+
+                    </article>
+
+
+                    <article class="feature-card blood-card"
+                             onclick="showSection('blood')">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+
+                        <h3>Blood Donation</h3>
+
+                        <p>
+                            Explore demo donor information and understand
+                            the importance of voluntary blood donation.
+                        </p>
+
+                        <span class="card-link">
+                            Find Donors
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+
+                    </article>
+
+
+                    <article class="feature-card hospital-card"
+                             onclick="showSection('hospitals')">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-hospital"></i>
+                        </div>
+
+                        <h3>Hospital Details</h3>
+
+                        <p>
+                            Browse hospitals, their locations and the major
+                            medical services they provide.
+                        </p>
+
+                        <span class="card-link">
+                            View Hospitals
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+
+                    </article>
+
+
+                    <article class="feature-card emergency-card"
+                             onclick="showSection('emergency')">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+
+                        <h3>Emergency Numbers</h3>
+
+                        <p>
+                            Quickly access important emergency services
+                            and essential helpline information.
+                        </p>
+
+                        <span class="card-link">
+                            View Numbers
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- EXTRA HEALTH TOOLS -->
+                <div class="section-heading tools-heading">
+
+                    <div>
+                        <p class="eyebrow">BONUS FEATURES</p>
+                        <h2>Helpful Health Tools</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="tools-grid">
+
+                    <div class="tool-card" onclick="openBMI()">
+
+                        <div class="tool-icon blue">
+                            <i class="fa-solid fa-weight-scale"></i>
+                        </div>
+
+                        <div>
+                            <h3>BMI Calculator</h3>
+                            <p>Calculate your Body Mass Index.</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </div>
+
+
+                    <div class="tool-card" onclick="openTips()">
+
+                        <div class="tool-icon green">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+
+                        <div>
+                            <h3>Healthy Living Tips</h3>
+                            <p>Simple habits for a healthier lifestyle.</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </div>
+
+
+                    <div class="tool-card" onclick="openFirstAid()">
+
+                        <div class="tool-icon red">
+                            <i class="fa-solid fa-kit-medical"></i>
+                        </div>
+
+                        <div>
+                            <h3>Basic First Aid</h3>
+                            <p>Learn basic first-aid precautions.</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= DISEASES ================= -->
+            <section id="diseases" class="page-section">
+
+                <div class="page-header">
+
+                    <div>
+                        <p class="eyebrow">HEALTH LIBRARY</p>
+                        <h2>Disease Information</h2>
+
+                        <p>
+                            Select a disease to learn about its causes,
+                            symptoms, prevention and when to seek medical care.
+                        </p>
+                    </div>
+
+                    <div class="header-icon purple">
+                        <i class="fa-solid fa-book-medical"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="diseaseSearch"
+                        placeholder="Search for a disease..."
+                        oninput="searchDiseases()">
+
+                </div>
+
+
+                <div id="diseaseGrid" class="disease-grid"></div>
+
+            </section>
+
+
+            <!-- ================= BLOOD DONATION ================= -->
+            <section id="blood" class="page-section">
+
+                <div class="page-header">
+
+                    <div>
+                        <p class="eyebrow">SAVE A LIFE</p>
+                        <h2>Blood Donation</h2>
+
+                        <p>
+                            Search the demo donor directory by blood group.
+                            Real donor information should only be used with
+                            consent and proper verification.
+                        </p>
+                    </div>
+
+                    <div class="header-icon blood">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="blood-banner">
+
+                    <div class="blood-banner-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div>
+                        <h3>Every donation can make a difference.</h3>
+                        <p>
+                            Blood donation is an important community service.
+                            Always contact an authorized blood bank or hospital
+                            for actual availability and eligibility.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="filter-row">
+
+                    <div class="filter-group">
+
+                        <label for="bloodGroup">
+                            Blood Group
+                        </label>
+
+                        <select id="bloodGroup" onchange="filterDonors()">
+                            <option value="all">All Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="donorArea">
+                            Area
+                        </label>
+
+                        <select id="donorArea" onchange="filterDonors()">
+                            <option value="all">All Areas</option>
+                            <option value="Rajahmundry">Rajahmundry</option>
+                            <option value="Kakinada">Kakinada</option>
+                            <option value="Vijayawada">Vijayawada</option>
+                            <option value="Visakhapatnam">Visakhapatnam</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="donorGrid" class="donor-grid"></div>
+
+            </section>
+
+
+            <!-- ================= HOSPITALS ================= -->
+            <section id="hospitals" class="page-section">
+
+                <div class="page-header">
+
+                    <div>
+                        <p class="eyebrow">MEDICAL FACILITIES</p>
+                        <h2>Hospital Details</h2>
+
+                        <p>
+                            Find sample hospital information, areas and the
+                            major services available at each facility.
+                        </p>
+                    </div>
+
+                    <div class="header-icon green">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="hospitalSearch"
+                        placeholder="Search hospital, area or service..."
+                        oninput="searchHospitals()">
+
+                </div>
+
+
+                <div id="hospitalGrid" class="hospital-grid"></div>
+
+            </section>
+
+
+            <!-- ================= EMERGENCY ================= -->
+            <section id="emergency" class="page-section">
+
+                <div class="emergency-header">
+
+                    <div>
+                        <p class="eyebrow">IMPORTANT CONTACTS</p>
+
+                        <h2>Emergency & Helpline Numbers</h2>
+
+                        <p>
+                            In an actual emergency, contact the appropriate
+                            official emergency service or nearest hospital.
+                        </p>
+                    </div>
+
+                    <div class="emergency-symbol">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="emergency-grid">
+
+                    <div class="emergency-card police">
+
+                        <div class="emergency-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div>
+                            <span>Police Emergency</span>
+                            <h3>112</h3>
+                        </div>
+
+                        <a href="tel:112">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div class="emergency-card ambulance">
+
+                        <div class="emergency-icon">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+
+                        <div>
+                            <span>Ambulance</span>
+                            <h3>108</h3>
+                        </div>
+
+                        <a href="tel:108">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div class="emergency-card women">
+
+                        <div class="emergency-icon">
+                            <i class="fa-solid fa-person-dress"></i>
+                        </div>
+
+                        <div>
+                            <span>Women Helpline</span>
+                            <h3>181</h3>
+                        </div>
+
+                        <a href="tel:181">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div class="emergency-card child">
+
+                        <div class="emergency-icon">
+                            <i class="fa-solid fa-child"></i>
+                        </div>
+
+                        <div>
+                            <span>Child Helpline</span>
+                            <h3>1098</h3>
+                        </div>
+
+                        <a href="tel:1098">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="emergency-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+                        <h3>Emergency Safety Reminder</h3>
+
+                        <p>
+                            These numbers are included for educational
+                            demonstration. Verify local emergency numbers
+                            before deploying this application for real-world
+                            use.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ================= FOOTER ================= -->
+        <footer>
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+
+                        <div>
+                            <strong>HealthCare</strong>
+                            <span>HUB</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        A student project designed to make basic health
+                        information easier to explore.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Quick Links</h4>
+
+                    <button onclick="showSection('home')">Home</button>
+                    <button onclick="showSection('diseases')">Diseases</button>
+                    <button onclick="showSection('blood')">Blood Donation</button>
+                    <button onclick="showSection('hospitals')">Hospitals</button>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Project Features</h4>
+
+                    <span>Health Education</span>
+                    <span>Donor Directory</span>
+                    <span>Hospital Directory</span>
+                    <span>Emergency Contacts</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 HealthCare Hub • Student Academic Project
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-heart"></i>
+                    Built with HTML, CSS & JavaScript
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ================= DISEASE MODAL ================= -->
+    <div id="diseaseModal" class="modal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" onclick="closeModal('diseaseModal')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="diseaseModalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= BMI MODAL ================= -->
+    <div id="bmiModal" class="modal">
+
+        <div class="modal-content small-modal">
+
+            <button class="close-modal" onclick="closeModal('bmiModal')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-title">
+                <div class="modal-icon blue">
+                    <i class="fa-solid fa-weight-scale"></i>
+                </div>
+
+                <div>
+                    <h2>BMI Calculator</h2>
+                    <p>Check your Body Mass Index</p>
+                </div>
+            </div>
+
+
+            <div class="calculator-form">
+
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" placeholder="Example: 65">
+
+                <label>Height (cm)</label>
+                <input type="number" id="height" placeholder="Example: 170">
+
+                <button class="primary-btn" onclick="calculateBMI()">
+                    Calculate BMI
+                </button>
+
+            </div>
+
+            <div id="bmiResult"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TIPS MODAL ================= -->
+    <div id="tipsModal" class="modal">
+
+        <div class="modal-content small-modal">
+
+            <button class="close-modal" onclick="closeModal('tipsModal')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-title">
+
+                <div class="modal-icon green">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <div>
+                    <h2>Healthy Living Tips</h2>
+                    <p>Small habits can support better health.</p>
+                </div>
+
+            </div>
+
+            <div class="tips-list">
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Eat a balanced diet with vegetables and fruits.</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Drink enough water throughout the day.</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Stay physically active regularly.</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Get adequate and consistent sleep.</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Avoid tobacco and other harmful substances.</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Have regular health check-ups when appropriate.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FIRST AID MODAL ================= -->
+    <div id="firstAidModal" class="modal">
+
+        <div class="modal-content small-modal">
+
+            <button class="close-modal" onclick="closeModal('firstAidModal')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-title">
+
+                <div class="modal-icon red">
+                    <i class="fa-solid fa-kit-medical"></i>
+                </div>
+
+                <div>
+                    <h2>Basic First Aid</h2>
+                    <p>General educational information</p>
+                </div>
+
+            </div>
+
+            <div class="first-aid-list">
+
+                <div>
+                    <strong>Minor cuts</strong>
+                    <p>
+                        Wash hands, gently clean the wound and cover it
+                        with a clean dressing.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Minor burns</strong>
+                    <p>
+                        Cool the affected area with clean running water.
+                        Seek medical help for serious burns.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Fainting</strong>
+                    <p>
+                        Help the person lie safely and check that they
+                        are breathing normally. Seek help if needed.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Serious emergency</strong>
+                    <p>
+                        Contact emergency services immediately and follow
+                        instructions from trained professionals.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
